@@ -10,3 +10,4 @@ Some helpful Microsoft docs:
 * [Enable diagnostics logging - Azure App Service](https://docs.microsoft.com/en-us/azure/app-service/troubleshoot-diagnostic-logs)
 * [Logging with ILogger in Azure Functions](https://www.serverlessnotes.com/docs/logging-with-ilogger-in-azure-functions)
 * [Application Insights Logging to Monitor Business Application](https://www.serverless360.com/blog/application-insights-logging-to-monitor-business-application)
+* [Configure monitoring for Azure Functions](https://docs.microsoft.com/en-us/azure/azure-functions/configure-monitoring?tabs=v2)
