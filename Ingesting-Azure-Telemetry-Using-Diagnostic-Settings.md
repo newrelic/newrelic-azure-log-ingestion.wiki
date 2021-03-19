@@ -7,3 +7,4 @@ Some helpful Microsoft docs:
 * [Azure Application Insights Data Model - Azure Monitor](https://docs.microsoft.com/en-us/azure/azure-monitor/app/export-data-model)
 * [Azure resource logs - Azure Monitor](https://docs.microsoft.com/en-us/azure/azure-monitor/essentials/resource-logs)
 * [Azure Resource Logs supported services and schemas - Azure Monitor](https://docs.microsoft.com/en-us/azure/azure-monitor/essentials/resource-logs-schema)
+* [Enable diagnostics logging - Azure App Service](https://docs.microsoft.com/en-us/azure/app-service/troubleshoot-diagnostic-logs)
