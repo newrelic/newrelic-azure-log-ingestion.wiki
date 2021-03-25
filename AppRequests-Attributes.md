@@ -4,13 +4,13 @@
 |--|---|---|---|---|--|
 | timestamp | time |  timestamp |  yes | no | Need to convert to epoch |
 | id |  Id |  id | yes  | yes |  |
-| name  | Name  |   |   | | |
+| name  | Name  | name | yes | no | Name of individual span |
 | performanceBucket | | |  |   |   |
 | itemType | Type  |   |   | | |
 | success  | Success  |   |   | | |
 | resultCode |   |   |   |  | |
-| duration |  DurationMs |   |   | | |
-| operation_Name  |   |   | | |   |
+| duration |  DurationMs | duration.ms | yes | no | |
+| operation_Name  |  OperationName | service.name  | yes | no | Overall service name |
 | operation_Id | OperationId  | traceId  | yes  | no | |
 | operation_ParentId | ParentId |   | | |   |
 | client_Type  |   |   |   | | |
@@ -18,7 +18,7 @@
 | cloud_RoleName |   |   |  | |  |
 | cloud_RoleInstance  |   |   |   |
 | appId |   |   |   |
-| appName |   |   |   |
+| appName | AppRoleName  |  name |   | |
 | iKey  |   |   |  | yes | This maps to the app insights integration key |
 | sdkVersion | SDKVersion  |   |   |
 | itemId |   |   |   |
