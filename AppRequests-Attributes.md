@@ -17,18 +17,19 @@
 | client_IP | ClientIP  |   |   | | |
 | cloud_RoleName |   |   |  | |  |
 | cloud_RoleInstance  |   |   |   |
-| appId |   |   |   |
-| appName | AppRoleName  |  name |   | |
+| appId | _ResourceGUID |   |   |
+| application_Version | ApplicationVersion | | no | ? | |
+| appName | AppRoleName  |  |   | |
 | iKey  |   |   |  | yes | This maps to the app insights integration key |
 | sdkVersion | SDKVersion  |   |   |
 | itemId |   |   |   |
 | itemCount  |   |   |   |
 | _ResourceId |   |   |   |
-| customDimensions.Category |   |   |   |
-| customDimensions.FullName |   |   |   |
-| customDimensions.FunctionExecutionTimeMs |   |   |   |
+| customDimensions.Category |  Properties.Category |   | no | ? | |
+| customDimensions.FullName | Properties.FullName  |   | no | ? | |
+| customDimensions.FunctionExecutionTimeMs | Properties.FunctionExecutionTimeMs  |   |   |
 | customDimensions.HostInstanceId |   |   |   |
-| customDimensions.InvocationId |   |   |   |
+| customDimensions.InvocationId | Properties.InvocationId  |   | no | ? | |
 | customDimensions.LogLevel |   |   |   |
 | customDimensions.OperationName |   |   |   |
 | customDimensions.ProcessId |   |   |   |
