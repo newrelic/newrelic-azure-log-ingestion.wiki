@@ -15,16 +15,16 @@
 | operation_ParentId | ParentId |   | | |   |
 | client_Type  |   |   |   | | |
 | client_IP | ClientIP  |   |   | | |
-| cloud_RoleName |   |   |  | |  |
+| cloud_RoleName | AppRoleName  |   |  | |  |
 | cloud_RoleInstance  |   |   |   |
 | appId | _ResourceGUID |   |   |
 | application_Version | ApplicationVersion | | no | ? | |
-| appName | AppRoleName  |  |   | |
-| iKey  |   |   |  | yes | This maps to the app insights integration key |
-| sdkVersion | SDKVersion  |   |   |
+| appName | _ResourceId |  |   | |
+| iKey  | IKey  |   |  | yes | This maps to the app insights integration key |
+| sdkVersion | SDKVersion  | attributes.SDKVersion  | yes | ? | |
 | itemId |   |   |   |
 | itemCount  |   |   |   |
-| _ResourceId |   |   |   |
+| _ResourceId | _ResourceId  |   |   |
 | customDimensions.Category |  Properties.Category |   | no | ? | |
 | customDimensions.FullName | Properties.FullName  |   | no | ? | |
 | customDimensions.FunctionExecutionTimeMs | Properties.FunctionExecutionTimeMs  |   |   |
