@@ -2,8 +2,8 @@
 
 | Azure Log Attribute | Azure Request Attribute | NR Span Attribute |  Always Available | Discard |  Notes |
 |--|---|---|---|---|--|
-| timestamp | time |   |   | | |
-| id |  Id |   |   | | |
+| timestamp | time |  timestamp |  yes | no | Need to convert to epoch |
+| id |  Id |  id | yes  | yes |  |
 | name  | Name  |   |   | | |
 | performanceBucket | | |  |   |   |
 | itemType | Type  |   |   | | |
@@ -11,16 +11,16 @@
 | resultCode |   |   |   |  | |
 | duration |  DurationMs |   |   | | |
 | operation_Name  |   |   | | |   |
-| operation_Id | OperationId  |   |   | | |
+| operation_Id | OperationId  | traceId  | yes  | no | |
 | operation_ParentId | ParentId |   | | |   |
 | client_Type  |   |   |   | | |
-| client_IP |   |   |   | | |
+| client_IP | ClientIP  |   |   | | |
 | cloud_RoleName |   |   |  | |  |
 | cloud_RoleInstance  |   |   |   |
 | appId |   |   |   |
 | appName |   |   |   |
-| iKey  |   |   |   |
-| sdkVersion |   |   |   |
+| iKey  |   |   |  | yes | This maps to the app insights integration key |
+| sdkVersion | SDKVersion  |   |   |
 | itemId |   |   |   |
 | itemCount  |   |   |   |
 | _ResourceId |   |   |   |
