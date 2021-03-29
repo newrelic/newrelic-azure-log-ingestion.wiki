@@ -35,3 +35,7 @@
 | customDimensions.ProcessId |   |   |   |
 | customDimensions.TriggerReason |   |   |   |
 | variable custom attributes |   |   |   |
+
+### Reference
+
+* [App Insights Data Model](https://docs.microsoft.com/en-us/azure/azure-monitor/app/export-data-model)
