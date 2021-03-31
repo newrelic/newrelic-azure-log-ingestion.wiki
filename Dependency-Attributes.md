@@ -4,6 +4,15 @@
 |--|---|---|---|---|--|
 | id |  Id |  id | yes  | no |  |
 | name  | Name  | name | yes | no | Name of individual span |
-| | | |  |   |   |
+| type | | |  |   |   |
+| data |  |   |   | | |
+| target |  |   |   | | |
+| duration | | |  |   |   |
+| success |  |   |   | | |
+| resultCode |  |   |   | | |
+| itemType | | |  |   |   |
+| operation_Name |  |   |   | | |
+| operation_Id |  |   |   | | |
+| operation_ParentId |  |   |   | | |
 | |  |   |   | | |
-|  |  |   |   | | |
+| |  |   |   | | |
