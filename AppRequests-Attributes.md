@@ -3,7 +3,7 @@
 | Azure Log Attribute | Azure Request Attribute | NR Span Attribute |  Always Available | Discard |  Notes |
 |--|---|---|---|---|--|
 | timestamp | time |  timestamp |  yes | no | Need to convert to epoch |
-| id |  Id |  id | yes  | yes |  |
+| id |  Id |  id | yes  | no |  |
 | name  | Name  | name | yes | no | Name of individual span |
 | performanceBucket | | |  |   |   |
 | itemType | Type  |   |   | | |
