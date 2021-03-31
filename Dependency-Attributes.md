@@ -1,1 +1,1 @@
-## Dependency Attributes
+## Dependency Attribute to Span Attribute Mapping
