@@ -2,7 +2,7 @@
 
 | Azure Log Attribute | Azure Request Attribute | NR Span Attribute |  Always Available | Discard |  Notes |
 |--|---|---|---|---|--|
-| id |  Id |  id | yes  | yes |  |
+| id |  Id |  id | yes  | no |  |
 | name  | Name  | name | yes | no | Name of individual span |
 | | | |  |   |   |
 | |  |   |   | | |
