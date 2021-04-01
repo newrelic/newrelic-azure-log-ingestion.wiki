@@ -6,16 +6,15 @@
 | id |  Id |  id | yes  | no | Identifier of a dependency call instance. Used for correlation with the request telemetry item corresponding to this dependency call. |
 | name  | Name  | name | yes | no | Name of the command initiated with this dependency call. Low cardinality value. Examples are stored procedure name and URL path template. |
 | type | Type | *dependency.type | yes | no  |  Dependency type name. Low cardinality value for logical grouping of dependencies and interpretation of other fields like commandName and resultCode. Examples are SQL, Azure table, and HTTP. |
-| data | Data | *dependency.data  | yes | no | Command initiated by this dependency call. Examples are SQL statement and HTTP URL with all query parameters.|
+| data | Data | *dependency.data  | yes | no | Command initiated by this dependency call. Examples are SQL statement and HTTP URL with all query parameters. |
 | target | Target | target | yes | no | Target site of a dependency call. Examples are server name, host address.|
-| duration | DurationMs | duration.ms| yes |  no |  Request duration in format: DD.HH:MM:SS.MMMMMM. Must be less than 1000 days.|
+| duration | DurationMs | duration.ms| yes |  no |  Request duration in format: DD.HH:MM:SS.MMMMMM. Must be less than 1000 days. Duration of this span in milliseconds.|
 | success | Success | success  | yes  | no |  Indication of successful or unsuccessful call. |
 | resultCode | ResultCode | *result.code  |  yes | no | Result code of a dependency call. Examples are SQL error code and HTTP status code.|
 | itemType | | | |   |   |
-| operation_Name |  |   |   | | |
-| operation_Id | OperationId | traceId  | yes  | no | |
-| operation_ParentId |  |   |   | | |
-| |  |   |   | | |
-| |  |   |   | | |
+| operation_Name  |  OperationName |  *service.name  | yes | no |  The name of the entity that created this span. |
+| operation_Id | OperationId | traceId  | yes  | no | Unique identifier shared by all spans within a single trace. |
+| operation_ParentId | OperationParentId | parentId  | yes  | no | The id of the caller of this span. This value is `null` if this is the root span. |
+
 
 #### [Azure dependency data model](https://docs.microsoft.com/en-us/azure/azure-monitor/app/data-model-dependency-telemetry)
