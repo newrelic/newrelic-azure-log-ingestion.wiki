@@ -1,10 +1,12 @@
 ## Azure Attributes to Span Attribute Mapping
 
-| Azure Log Attribute | Azure Request Attribute | NR Span Attribute |  Always Available | Discard |  Notes |
+| Azure Log Attribute | Azure Request Attribute | NR Span Attribute |  Always Available | Discard |  Notes/Description |
 |--|---|---|---|---|--|
 | timestamp | time |  timestamp |  yes | no | Need to convert to epoch |
-| id |  Id |  id | yes  | no |  |
+| id |  Id |  id | yes  | no | Identifier of a request call instance. Used for correlation between request and other telemetry items |
 | name  | Name  | name | yes | no | Name of individual span |
+| url | Url | *request.url | yes | no | Request URL with all query string parameters |
+| source | Source | *request.source | no | no | Source of the request. Examples are the instrumentation key of the caller or the ip address of the caller|
 | performanceBucket | | |  |   |   |
 | itemType | Type  |   |   | | |
 | success  | Success  |   |   | | |
