@@ -40,4 +40,4 @@
 
 ### Reference
 
-* [Azure Request Data Model](https://docs.microsoft.com/en-us/azure/azure-monitor/app/data-model-request-telemetry)
+* [Azure request data model](https://docs.microsoft.com/en-us/azure/azure-monitor/app/data-model-request-telemetry)
