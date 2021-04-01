@@ -1,6 +1,6 @@
 ## Dependency Attribute to Span Attribute Mapping
 
-| Azure Log Attribute | Azure Request Attribute | NR Span Attribute |  Always Available | Discard |  Notes/Definition |
+| Azure Log Attribute | Azure Dependency Attribute | NR Span Attribute |  Always Available | Discard |  Notes/Definition |
 |--|---|---|---|---|--|
 | timestamp |  time |  timestamp | yes | no | Need to convert to epoch |
 | id |  Id |  id | yes  | no | Identifier of a dependency call instance. Used for correlation with the request telemetry item corresponding to this dependency call. |
@@ -17,4 +17,5 @@
 | operation_ParentId | OperationParentId | parentId  | yes  | no | The id of the caller of this span. This value is `null` if this is the root span. |
 
 
-#### [Azure dependency data model](https://docs.microsoft.com/en-us/azure/azure-monitor/app/data-model-dependency-telemetry)
+#### Reference
+- [Azure dependency data model](https://docs.microsoft.com/en-us/azure/azure-monitor/app/data-model-dependency-telemetry)
