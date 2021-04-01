@@ -11,10 +11,10 @@
 | itemType | Type  |   |   | | |
 | success  | Success  |   |   | | |
 | resultCode |   |   |   |  | |
-| duration |  DurationMs | duration.ms | yes | no | |
-| operation_Name  |  OperationName | service.name  | yes | no | Overall service name |
-| operation_Id | OperationId  | traceId  | yes  | no | |
-| operation_ParentId | ParentId |   | | |   |
+| duration |  DurationMs | duration.ms | yes | no | Duration of this span in milliseconds. |
+| operation_Name  |  OperationName |  *service.name  | yes | no | The name of the entity that created this span. |
+| operation_Id | OperationId | traceId  | yes  | no | Unique identifier shared by all spans within a single trace. |
+| operation_ParentId | OperationParentId | parentId  | yes  | no | The id of the caller of this span. This value is `null` if this is the root span. |
 | client_Type  |   |   |   | | |
 | client_IP | ClientIP  |   |   | | |
 | cloud_RoleName | AppRoleName  |   |  | |  |
