@@ -7,7 +7,7 @@
 | name  | Name  | name | yes | no | Name of individual span |
 | url | Url | *request.url | yes | no | Request URL with all query string parameters |
 | source | Source | *request.source | no | no | Source of the request. Examples are the instrumentation key of the caller or the ip address of the caller|
-| performanceBucket | | |  |   |   |
+| performanceBucket | PerformanceBucket | | yes | yes? | Amount of server response times that fall within a certain window (bucket) of time |
 | itemType | Type  |   |   | | |
 | success  | Success  |   |   | | |
 | resultCode |   |   |   |  | |
