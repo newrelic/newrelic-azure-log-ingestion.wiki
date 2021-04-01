@@ -8,7 +8,7 @@
 | type | Type | *dependency.type | yes | no  |  Dependency type name. Low cardinality value for logical grouping of dependencies and interpretation of other fields like commandName and resultCode. Examples are SQL, Azure table, and HTTP. |
 | data | Data | *dependency.data  | yes | no | Command initiated by this dependency call. Examples are SQL statement and HTTP URL with all query parameters. |
 | target | Target | target | yes | no | Target site of a dependency call. Examples are server name, host address.|
-| duration | DurationMs | duration.ms| yes |  no |  Request duration in format: DD.HH:MM:SS.MMMMMM. Must be less than 1000 days. Duration of this span in milliseconds.|
+| duration | DurationMs | duration.ms| yes |  no |  Request duration in format: DD.HH:MM:SS.MMMMMM. Must be less than 1000 days.|
 | success | Success | success  | yes  | no |  Indication of successful or unsuccessful call. |
 | resultCode | ResultCode | *result.code  |  yes | no | Result code of a dependency call. Examples are SQL error code and HTTP status code.|
 | itemType | | | |   |   |
