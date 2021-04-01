@@ -9,7 +9,7 @@
 | source | Source | *request.source | no | no | Source of the request. Examples are the instrumentation key of the caller or the ip address of the caller|
 | performanceBucket | PerformanceBucket | | yes | yes? | Amount of server response times that fall within a certain window (bucket) of time |
 | itemType | Type  | *entity.type  | yes  | no | |
-| success  | Success  |   |   | | |
+| success | Success | success  | yes  | no |  Indication of successful or unsuccessful call. |
 | resultCode |  ResultCode |  *result.code |  no | yes | Result code of a dependency call. Examples are SQL error code and HTTP status code. |
 | duration |  DurationMs | duration.ms | yes | no | Duration of this span in milliseconds. |
 | operation_Name  |  OperationName |  *service.name  | yes | no | The name of the entity that created this span. |
