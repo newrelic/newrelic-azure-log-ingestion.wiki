@@ -27,16 +27,6 @@
 | itemId |   |   |   |
 | itemCount  |   |   |   |
 | _ResourceId | _ResourceId  |   |   |
-| customDimensions.Category |  Properties.Category |   | no | ? | |
-| customDimensions.FullName | Properties.FullName  |   | no | ? | |
-| customDimensions.FunctionExecutionTimeMs | Properties.FunctionExecutionTimeMs  |   |   |
-| customDimensions.HostInstanceId |   |   |   |
-| customDimensions.InvocationId | Properties.InvocationId  |   | no | ? | |
-| customDimensions.LogLevel |   |   |   |
-| customDimensions.OperationName |   |   |   |
-| customDimensions.ProcessId |   |   |   |
-| customDimensions.TriggerReason |   |   |   |
-| variable custom attributes |   |   |   |
 
 ### Reference
 
