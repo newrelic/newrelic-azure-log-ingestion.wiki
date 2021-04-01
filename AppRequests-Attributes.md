@@ -23,7 +23,7 @@
 | application_Version | ApplicationVersion | | no | ? | |
 | appName | _ResourceId |  |  yes | ? | This may be a duplicate attribute. |
 | iKey  | IKey  |   |  | yes | This maps to the app insights integration key. |
-| sdkVersion | SDKVersion  | attributes.SDKVersion  | yes | ? | |
+
 ### Reference
 
 * [Azure request data model](https://docs.microsoft.com/en-us/azure/azure-monitor/app/data-model-request-telemetry)
