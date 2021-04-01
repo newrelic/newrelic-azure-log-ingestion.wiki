@@ -2,7 +2,7 @@
 
 | Azure Log Attribute | Azure Request Attribute | NR Span Attribute |  Always Available | Discard |  Notes/Definition |
 |--|---|---|---|---|--|
-| timestamp |   |   |  |  |  |
+| timestamp |  time |  timestamp | yes | no | Need to convert to epoch |
 | id |  Id |  id | yes  | no | Identifier of a dependency call instance. Used for correlation with the request telemetry item corresponding to this dependency call. |
 | name  | Name  | name | yes | no | Name of the command initiated with this dependency call. Low cardinality value. Examples are stored procedure name and URL path template. |
 | type | Type | *dependency.type | yes | no  |  Dependency type name. Low cardinality value for logical grouping of dependencies and interpretation of other fields like commandName and resultCode. Examples are SQL, Azure table, and HTTP. |
