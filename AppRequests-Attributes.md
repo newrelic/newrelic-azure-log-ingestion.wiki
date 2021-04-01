@@ -8,7 +8,7 @@
 | url | Url | *request.url | yes | no | Request URL with all query string parameters |
 | source | Source | *request.source | no | no | Source of the request. Examples are the instrumentation key of the caller or the ip address of the caller|
 | performanceBucket | PerformanceBucket | | yes | yes? | Amount of server response times that fall within a certain window (bucket) of time |
-| itemType | Type  |   |   | | |
+| itemType | Type  | *entity.type  | yes  | no | |
 | success  | Success  |   |   | | |
 | resultCode |   |   |   |  | |
 | duration |  DurationMs | duration.ms | yes | no | Duration of this span in milliseconds. |
