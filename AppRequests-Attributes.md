@@ -10,7 +10,7 @@
 | performanceBucket | PerformanceBucket | | yes | yes? | Amount of server response times that fall within a certain window (bucket) of time |
 | itemType | Type  | *entity.type  | yes  | no | |
 | success  | Success  |   |   | | |
-| resultCode |   |   |   |  | |
+| resultCode |  ResultCode |  *result.code |  no | yes | Result code of a dependency call. Examples are SQL error code and HTTP status code. |
 | duration |  DurationMs | duration.ms | yes | no | Duration of this span in milliseconds. |
 | operation_Name  |  OperationName |  *service.name  | yes | no | The name of the entity that created this span. |
 | operation_Id | OperationId | traceId  | yes  | no | Unique identifier shared by all spans within a single trace. |
@@ -19,10 +19,10 @@
 | client_IP | ClientIP  |   |   | | |
 | cloud_RoleName | AppRoleName  |   |  | |  |
 | cloud_RoleInstance  |   |   |   |
-| appId | _ResourceGUID |   |   |
+| appId | _ResourceGUID |   |  yes | ? | |
 | application_Version | ApplicationVersion | | no | ? | |
-| appName | _ResourceId |  |   | |
-| iKey  | IKey  |   |  | yes | This maps to the app insights integration key |
+| appName | _ResourceId |  |  yes | ? | This may be a duplicate attribute. |
+| iKey  | IKey  |   |  | yes | This maps to the app insights integration key. |
 | sdkVersion | SDKVersion  | attributes.SDKVersion  | yes | ? | |
 | itemId |   |   |   |
 | itemCount  |   |   |   |
