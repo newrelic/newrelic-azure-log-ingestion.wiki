@@ -13,3 +13,4 @@ Some helpful Microsoft docs:
 * [Configure monitoring for Azure Functions](https://docs.microsoft.com/en-us/azure/azure-functions/configure-monitoring?tabs=v2)
 * [Deploy Azure Monitor at scale using Azure Policy - Azure Monitor](https://docs.microsoft.com/en-us/azure/azure-monitor/deploy-scale)
 * [Azure Application Insights telemetry correlation](https://docs.microsoft.com/en-us/azure/azure-monitor/app/correlation)
+* [Application Insights API for custom events and metrics - Azure Monitor](https://docs.microsoft.com/en-us/azure/azure-monitor/app/api-custom-events-metrics)
