@@ -6,6 +6,7 @@
 | id |  Id |  id | yes  | no | Identifier of a dependency call instance. Used for correlation with the request telemetry item corresponding to this dependency call. |
 | name  | Name  | name | yes | no | Name of the command initiated with this dependency call. Low cardinality value. Examples are stored procedure name and URL path template. |
 | type | Type | *entity.type | yes | no  |  Dependency type name. Low cardinality value for logical grouping of dependencies and interpretation of other fields like commandName and resultCode. Examples are SQL, Azure table, and HTTP. |
+| itemType | Type  | *entity.type  | yes  | no | app insights log type origin |
 | data | Data | *dependency.data  | yes | no | Command initiated by this dependency call. Examples are SQL statement and HTTP URL with all query parameters. |
 | target | Target | target | yes | no | Target site of a dependency call. Examples are server name, host address.|
 | duration | DurationMs | duration.ms| yes |  no |  Request duration in format: DD.HH:MM:SS.MMMMMM. Must be less than 1000 days.|
