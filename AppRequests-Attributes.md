@@ -5,12 +5,12 @@
 | timestamp | time |  timestamp |  yes | no | Need to convert to epoch |
 | id |  Id |  id | yes  | no | Identifier of a request call instance. Used for correlation between request and other telemetry items |
 | name  | Name  | name | yes | no | Name of individual span |
-| url | Url | *request.url | yes | no | Request URL with all query string parameters |
-| source | Source | *request.source | no | no | Source of the request. Examples are the instrumentation key of the caller or the ip address of the caller|
+| url | Url | *http.url | yes | no | Request URL with all query string parameters |
+| source | Source | *http.source | no | no | Source of the request. Examples are the instrumentation key of the caller or the ip address of the caller|
 | performanceBucket | PerformanceBucket | | yes | ? | Amount of server response times that fall within a certain window (bucket) of time |
 | itemType | Type  | *log.type | yes  | no | App insights log type origin |
 | success | Success | success  | yes  | no |  Indication of successful or unsuccessful call. |
-| resultCode |  ResultCode |  *result.code |  no | yes | Result code of a dependency call. Examples are SQL error code and HTTP status code. |
+| resultCode |  ResultCode |  *http.resultCode |  no | yes | Result code of a dependency call. Examples are SQL error code and HTTP status code. |
 | duration |  DurationMs | duration.ms | yes | no | Duration of this span in milliseconds. |
 | operation_Name  |  OperationName |  *service.name  | yes | no | The name of the entity that created this span. |
 | operation_Id | OperationId | traceId  | yes  | no | Unique identifier shared by all spans within a single trace. |
