@@ -12,3 +12,4 @@ Some helpful Microsoft docs:
 * [Application Insights Logging to Monitor Business Application](https://www.serverless360.com/blog/application-insights-logging-to-monitor-business-application)
 * [Configure monitoring for Azure Functions](https://docs.microsoft.com/en-us/azure/azure-functions/configure-monitoring?tabs=v2)
 * [Deploy Azure Monitor at scale using Azure Policy - Azure Monitor](https://docs.microsoft.com/en-us/azure/azure-monitor/deploy-scale)
+* [Azure Application Insights telemetry correlation](https://docs.microsoft.com/en-us/azure/azure-monitor/app/correlation)
