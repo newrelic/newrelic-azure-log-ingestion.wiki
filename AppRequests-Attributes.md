@@ -7,6 +7,8 @@
 | name  | Name  | name | yes | no | Name of individual span |
 | url | Url | *http.url | yes | no | Request URL with all query string parameters |
 | source | Source | *http.source | no | no | Source of the request. Examples are the instrumentation key of the caller or the ip address of the caller|
+| httpMethod | HttpMethod | *http.method | no | no | Request URL with all query string parameters |
+| httpPath | HttpPath | *http.path | no | no | Request URL with all query string parameters |
 | performanceBucket | PerformanceBucket | | yes | ? | Amount of server response times that fall within a certain window (bucket) of time |
 | itemType | Type  | *log.type | yes  | no | App insights log type origin |
 | success | Success | success  | yes  | no |  Indication of successful or unsuccessful call. |
