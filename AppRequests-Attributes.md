@@ -12,7 +12,7 @@
 | performanceBucket | PerformanceBucket | | yes | ? | Amount of server response times that fall within a certain window (bucket) of time |
 | itemType | Type  | *log.type | yes  | no | App insights log type origin |
 | success | Success | success  | yes  | no |  Indication of successful or unsuccessful call. |
-| resultCode |  ResultCode |  *http.resultCode |  no | yes | Result code of a dependency call. Examples are SQL error code and HTTP status code. |
+| resultCode |  ResultCode |  *http.resultCode |  yes | no | Result code of a dependency call. Examples are SQL error code and HTTP status code. |
 | duration |  DurationMs | duration.ms | yes | no | Duration of this span in milliseconds. |
 | operation_Name  |  OperationName |  *service.name  | yes | no | The name of the entity that created this span. |
 | operation_Id | OperationId | traceId  | yes  | no | Unique identifier shared by all spans within a single trace. |
