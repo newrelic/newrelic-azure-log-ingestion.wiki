@@ -11,7 +11,7 @@
 | target | Target | db.target or http.target | yes | no | Target site of a dependency call. Examples are server name, host address.|
 | duration | DurationMs | duration.ms| yes |  no |  Request duration in format: DD.HH:MM:SS.MMMMMM. Must be less than 1000 days.|
 | success | Success | success  | yes  | no |  Indication of successful or unsuccessful call. |
-| resultCode | ResultCode | *result.code  |  yes | no | Result code of a dependency call. Examples are SQL error code and HTTP status code.|
+| resultCode | ResultCode | db.responseCode or http.responseCode  |  yes | no | Result code of a dependency call. Examples are SQL error code and HTTP status code.|
 | itemType | | | |   |   |
 | operation_Name  |  OperationName |  *service.name  | yes | no |  The name of the entity that created this span. |
 | operation_Id | OperationId | traceId  | yes  | no | Unique identifier shared by all spans within a single trace. |
