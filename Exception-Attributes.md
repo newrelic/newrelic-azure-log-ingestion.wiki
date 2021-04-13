@@ -17,7 +17,7 @@
 | itemType | Type  | *log.type | yes  | no | App insights log type origin: "exception" |
 | customDimensions  |   |    | yes | no |  Analytics describing function, invocation, status, processID, host instance... |
 | operation_Name  |   |   | yes | no | Function name |
-| operation_Id  |   |   | yes | no | GUID of function |
+| operation_Id  |   |   | yes | no | [ID of the distributed trace](https://docs.microsoft.com/en-us/azure/azure-monitor/app/correlation)  |
 | operation_ParentId  |   |   | yes | no | Another GUID (account or resource?) |
 | client_Type  |   |   | yes | no | (PC) |
 | client_IP  |   |   | yes | no | (0.0.0.0) |
