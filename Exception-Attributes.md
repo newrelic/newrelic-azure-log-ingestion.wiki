@@ -16,9 +16,9 @@
 | severityLevel |  |   | yes  | no | Unique identifier shared by all spans within a single trace. |
 | itemType | Type  | *log.type | yes  | no | App insights log type origin: "exception" |
 | customDimensions  |   |    | yes | no |  Analytics describing function, invocation, status, processID, host instance... |
-| operation_Name  |   |   | yes | no | Function name |
+| operation_Name  |   |   | yes | no | (Based on logs, it's likely the name of the function or function app) |
 | operation_Id  |   |   | yes | no | [ID of the distributed trace](https://docs.microsoft.com/en-us/azure/azure-monitor/app/correlation)  |
-| operation_ParentId  |   |   | yes | no | Another GUID (account or resource?) |
+| operation_ParentId  |   |   | yes | no | ID of the parent span in a distributed trace|
 | client_Type  |   |   | yes | no | (PC) |
 | client_IP  |   |   | yes | no | (0.0.0.0) |
 | client_City  |   |   | yes | no | Text string of GeoIP city |
