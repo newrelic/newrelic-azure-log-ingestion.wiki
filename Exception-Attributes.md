@@ -4,16 +4,18 @@
 |--|---|---|---|---|--|
 | timestamp |  time |  timestamp | yes | no | Need to convert to epoch |
 | problemId |   |  id | yes  | no | Identifier of a dependency call instance. Used for correlation with the request telemetry item corresponding to this dependency call. |
+| handledAt |  |  | no | yes  |   |
 | type |  |  | yes | no  |  Exception type name. (Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException) |
-| assembly |   |   | yes  | no | app insights log type origin |
-| method |  |  | yes | no | Command initiated by this dependency call. Examples are SQL statement and HTTP URL with all query parameters. |
-| outerType |  |  | yes | no | Target site of a dependency call. Examples are server name, host address.|
-| outerMessage |  | | yes |  no |  Request duration in format: DD.HH:MM:SS.MMMMMM. Must be less than 1000 days.|
-| outerAssembly |  |   | yes  | no |  Indication of successful or unsuccessful call. |
-| outerMethod |  |   |  yes | no | Result code of a dependency call. Examples are SQL error code and HTTP status code.|
+| message |  |  | no | yes  |   |
+| assembly |   |   | yes  | no | |
+| method |  |  | yes | no |  |
+| outerType |  |  | yes | no |  |
+| outerMessage |  | | yes |  no |  |
+| outerAssembly |  |   | yes  | no |  |
+| outerMethod |  |   |  yes | no | |
 | innermostType |  |  | yes |  yes |  Looks to be the same as type ("Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException") |
 | innermostMessage  |   |    | yes | no |  Stack trace |
-| severityLevel |  |   | yes  | no | Unique identifier shared by all spans within a single trace. |
+| severityLevel |  |   | yes  | no |  |
 | itemType | Type  | *log.type | yes  | no | App insights log type origin: "exception" |
 | customDimensions  |   |    | yes | no |  Analytics describing function, invocation, status, processID, host instance... |
 | operation_Name  |   |   | yes | no | (Based on logs, it's likely the name of the function or function app) |
