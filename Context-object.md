@@ -1,3 +1,5 @@
+Logged from Azure function during typical invocation: 
+
 ```
 {
 	invocationId: 'd350b45d-cbdc-481a-b23d-cca037f3eb1c',
