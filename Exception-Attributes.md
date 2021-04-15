@@ -17,27 +17,27 @@
 | innermostMessage  |  InnermostMessage |    | yes | no |  Stack trace, should be kept. |
 | (not in raw logs) | InnermostAssembly | | no | yes | (Same as Assembly and OuterAssembly in tests) |
 | (not in raw logs) | InnermostMethod | | no | yes | (Same as Method and OuterMethod in tests) |
-| severityLevel | SeverityLevel |   | yes  | no | Integer |
+| severityLevel | SeverityLevel |   | yes  | no | integer |
 | (not in raw log) | Details |   | yes  | no | Array of at least one object, possibly two, much of which which seems to be the same data as the entire log. |
 | | Properties | | | no | yes | Contains Category, EventId, EventName, FormattedMessage, HostInstanceId, InvocationId, LogLevel, ProcessId, prop__executionDuration, prop__functionName, prop__invocationId, prop__status, prop__{OriginalFormat} |
 | itemType | Type  | *log.type | yes  | no | App insights log type origin: "exception" |
 | customDimensions  |   |    | yes | no |  Analytics describing function, invocation, status, processID, host instance... |
-| operation_Name  |   |   | yes | no | (Based on logs, it's likely the name of the function or function app) |
-| operation_Id  |   |   | yes | no | [ID of the distributed trace](https://docs.microsoft.com/en-us/azure/azure-monitor/app/correlation)  |
-| operation_ParentId  |   |   | yes | no | ID of the parent span in a distributed trace|
-| client_Type  |   |   | yes | no | (PC) |
-| client_IP  |   |   | yes | no | (0.0.0.0) |
-| client_City  |   |   | yes | no | Text string of GeoIP city |
-| client_StateOrProvince  |   |   | yes | no | Text string of GeoIP state |
-| client_CountryOrRegion  |   |   | yes | no | Text string of GeoIP country |
-| cloud_RoleName  |   |   | yes |  | Azure execution role |
-| cloud_RoleInstance  |   |   | yes | no | execution role ID |
-| appId  |   |   | yes | no | Function application ID |
+| operation_Name  | OperationName |   | yes | no | (Based on logs, it's likely the name of the function or function app) |
+| operation_Id  | OperationId |   | yes | no | [ID of the distributed trace](https://docs.microsoft.com/en-us/azure/azure-monitor/app/correlation)  |
+| operation_ParentId  | ParentId  |   | yes | no | ID of the parent span in a distributed trace|
+| client_Type  | ClientType |   | yes | yes | (PC) |
+| client_IP  |  ClientIP  |   | yes | yes | (0.0.0.0) |
+| client_City  |  ClientCity |   | yes | no | Text string of GeoIP city |
+| client_StateOrProvince  | ClientStateOrProvince |   | yes | no | Text string of GeoIP state |
+| client_CountryOrRegion  |  ClientCountryOrRegion |   | yes | no | Text string of GeoIP country |
+| cloud_RoleName  |  AppRoleName |   | yes |  | Azure execution role |
+| cloud_RoleInstance  |  AppRoleInstance |   | yes | no | execution role ID |
+| appId  | ResourceGUID  |   | yes | no | Function application ID |
 | appName  |   |   | yes | no | Function application name |
 | iKey  | IKey  |   |  | yes | This maps to the app insights integration key. |
-| sdkVersion  |   |   |  | yes | Azure SDK version |
-| itemId  |   |   |  | yes | UUID4 of...maybe the function app? |
-| itemCount  |   |   |  | yes | Not sure what's being counted here |
+| sdkVersion  | SDKVersion  |   |  | yes | Azure SDK version |
+| itemId  |   |   |  | yes | UUID4 of...maybe the function app? Not present in App Insights log attribute. |
+| itemCount  |   |   |  | yes | Not sure what's being counted here. Not present in App Insights log attribute. |
 
 
 #### Reference
