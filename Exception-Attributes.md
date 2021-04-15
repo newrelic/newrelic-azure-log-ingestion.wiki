@@ -1,21 +1,25 @@
 ## Exception Attribute to Span Attribute Mapping
 
-| Azure Log Attribute | Azure Exception Attribute | NR Span Attribute |  Always Available | Discard |  Notes/Definition |
+| Azure Log Attribute | Azure AppExceptions Attribute | NR Span Attribute |  Always Available | Discard |  Notes/Definition |
 |--|---|---|---|---|--|
-| timestamp |  time |  timestamp | yes | no | Need to convert to epoch |
-| problemId |   |  id | yes  | no | Identifier of a dependency call instance. Used for correlation with the request telemetry item corresponding to this dependency call. |
-| handledAt |  |  | no | yes  |   |
-| type |  |  | yes | no  |  Exception type name. (Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException) |
+| timestamp | TimeGenerated |  timestamp | yes | no | Need to convert to epoch |
+| problemId |  ProblemId |  id | yes  | no | Identifier of a dependency call instance. Used for correlation with the request telemetry item corresponding to this dependency call. |
+| handledAt | (not present in example processed log) |  | no | yes  |   |
+| type | ExceptionType |  | yes | no  |  Exception type name. (Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException) |
 | message |  |  | no | yes  |   |
-| assembly |   |   | yes  | no | |
-| method |  |  | yes | no |  |
-| outerType |  |  | yes | no |  |
-| outerMessage |  | | yes |  no |  |
-| outerAssembly |  |   | yes  | no |  |
-| outerMethod |  |   |  yes | no | |
-| innermostType |  |  | yes |  yes |  Looks to be the same as type ("Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException") |
-| innermostMessage  |   |    | yes | no |  Stack trace |
-| severityLevel |  |   | yes  | no |  |
+| assembly |  Assembly |   | yes  | yes | |
+| method | Method |  | yes | yes | Likely in the form of "Microsoft.Azure.WebJobs.Host.FunctionInvocationException" |
+| outerType | OuterType |  | yes | no |  |
+| outerMessage | OuterMessage | | yes |  no |  |
+| outerAssembly | OuterAssembly |   | yes  | yes(?) | Likely the same as Assembly |
+| outerMethod | OuterMethod |   |  yes | yes(?) |  |
+| innermostType | InnermostType |  | yes |  yes |  Looks to be the same as type ("Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException") |
+| innermostMessage  |  InnermostMessage |    | yes | no |  Stack trace, should be kept. |
+| (not in raw logs) | InnermostAssembly | | no | yes | (Same as Assembly and OuterAssembly in tests) |
+| (not in raw logs) | InnermostMethod | | no | yes | (Same as Method and OuterMethod in tests) |
+| severityLevel | SeverityLevel |   | yes  | no | Integer |
+| (not in raw log) | Details |   | yes  | no | Array of at least one object, possibly two, much of which which seems to be the same data as the entire log. |
+| | Properties | | | no | yes | Contains Category, EventId, EventName, FormattedMessage, HostInstanceId, InvocationId, LogLevel, ProcessId, prop__executionDuration, prop__functionName, prop__invocationId, prop__status, prop__{OriginalFormat} |
 | itemType | Type  | *log.type | yes  | no | App insights log type origin: "exception" |
 | customDimensions  |   |    | yes | no |  Analytics describing function, invocation, status, processID, host instance... |
 | operation_Name  |   |   | yes | no | (Based on logs, it's likely the name of the function or function app) |
