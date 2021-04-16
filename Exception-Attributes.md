@@ -4,17 +4,17 @@
 |--|---|---|---|---|--|
 | timestamp | TimeGenerated |  timestamp | yes | no | Need to convert to epoch |
 | problemId |  ProblemId |  id | yes  | no | Identifier of a dependency call instance. Used for correlation with the request telemetry item corresponding to this dependency call. |
-| handledAt | (not present in example processed log) |  | no | yes  |   |
-| type | ExceptionType |  | yes | no  |  Exception type name. (Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException) |
-| message |  |  | no | yes  |   |
-| assembly |  Assembly |   | yes  | yes | |
-| method | Method |  | yes | yes | Likely in the form of "Microsoft.Azure.WebJobs.Host.FunctionInvocationException" |
-| outerType | OuterType |  | yes | no |  |
-| outerMessage | OuterMessage | | yes |  no |  |
+| handledAt | (not present in example processed log) |  | no | yes  | Unsure whether this is a timestamp or a line number, but each of those are covered in other props. |
+| type | ExceptionType | error.class (?) | yes | no  |  Exception type name. (Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException) |
+| message |  | error.message | no | yes  | (transformed to OuterMessage--a short string, rather than a stack trace) |
+| assembly |  Assembly |   | yes  | yes | Azure-specific data: "System.Private.CoreLib, Version=4.0.0.0, Culture=neutral, PublicKeyToken={tokenValue}" |
+| method | Method |  | yes | yes | Likely in the form of `Microsoft.Azure.WebJobs.Host.FunctionInvocationException` |
+| outerType | OuterType |  | yes | yes | `Microsoft.Azure.WebJobs.Host.FunctionInvocationException` |
+| outerMessage | OuterMessage | error.message | yes |  yes | Short string description of error, not as useful as stack trace. |
 | outerAssembly | OuterAssembly |   | yes  | yes(?) | Likely the same as Assembly |
-| outerMethod | OuterMethod |   |  yes | yes(?) |  |
+| outerMethod | OuterMethod |   |  yes | yes(?) | example: `System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw` |
 | innermostType | InnermostType |  | yes |  yes |  Looks to be the same as type ("Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException") |
-| innermostMessage  |  InnermostMessage |    | yes | no |  Stack trace, should be kept. |
+| innermostMessage  |  InnermostMessage |  error.message | yes | no |  Stack trace, should be kept. |
 | (not in raw logs) | InnermostAssembly | | no | yes | (Same as Assembly and OuterAssembly in tests) |
 | (not in raw logs) | InnermostMethod | | no | yes | (Same as Method and OuterMethod in tests) |
 | severityLevel | SeverityLevel |   | yes  | no | integer |
@@ -30,10 +30,10 @@
 | client_City  |  ClientCity |   | yes | no | Text string of GeoIP city |
 | client_StateOrProvince  | ClientStateOrProvince |   | yes | no | Text string of GeoIP state |
 | client_CountryOrRegion  |  ClientCountryOrRegion |   | yes | no | Text string of GeoIP country |
-| cloud_RoleName  |  AppRoleName |   | yes |  | Azure execution role |
+| cloud_RoleName  |  AppRoleName | appName  | yes |  | Azure execution role |
 | cloud_RoleInstance  |  AppRoleInstance |   | yes | no | execution role ID |
-| appId  | ResourceGUID  |   | yes | no | Function application ID |
-| appName  |   |   | yes | no | Function application name |
+| appId  | ResourceGUID  |  entityGuid | yes | no | Function application ID |
+| appName  |   |  appName | yes | no | Function application name (transformed as AppRoleName) |
 | iKey  | IKey  |   |  | yes | This maps to the app insights integration key. |
 | sdkVersion  | SDKVersion  |   |  | yes | Azure SDK version |
 | itemId  |   |   |  | yes | UUID4 of...maybe the function app? Not present in App Insights log attribute. |
