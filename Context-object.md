@@ -1,15 +1,26 @@
-Logged from Azure function during typical invocation: 
+Logged from Azure function during typical invocation. There doesn't seem to be an equivalent Azure log type, but we could capture these with custom events: 
+
+| Azure Log Attribute | NR Span Attribute | Always Available | Discard |  Notes/Definition |
+|--|---|---|---|--|
+| invocationId | | yes | no | uuid4 of invocation |
+| traceContext | | yes | no | Object: {traceparent, tracestate, attributes} |
+| executionContext | | yes | no | Object: {invocationId, functionName, functionDirectory} |
+| bindings | | yes | yes | Object: {req: request object} |
+| bindingData | | yes | yes | Object: {invocationId, query params by name, headers, sys object: {methodName, utcNow, randGuid}} |
+| bindingDefinitions | | yes | yes | Array of objects describing name, type, and direction of bindings |
+| req | | yes | yes | typical request object: method, url, originalUrl, headers, query, params, body, rawBody |
+| res | | yes | yes | typical response object  |
 
 ```
 {
-	invocationId: 'd350b45d-cbdc-481a-b23d-cca037f3eb1c',
+	invocationId: '',
 	traceContext: {
-		traceparent: '00-cdb77c928d987443a61cf74aa78327de-ca4376abf2c99240-00',
+		traceparent: '',
 		tracestate: '',
 		attributes: {}
 		},
 	executionContext: {
-		invocationId: 'd350b45d-cbdc-481a-b23d-cca037f3eb1c',
+		invocationId: '',
 		functionName: 'HttpExample',
 		functionDirectory: 'C:\\home\\site\\wwwroot\\HttpExample'
 	},
@@ -32,37 +43,10 @@ Logged from Azure function during typical invocation:
 		verbose: [Function: verbose]
 	},
 	bindingData: {
-		invocationId: 'd350b45d-cbdc-481a-b23d-cca037f3eb1c',
+		invocationId: '',
 		err: 'noError',
 		query: { err: 'noError' },
-		headers: {
-			accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9',
-			'accept-Encoding': 'gzip, deflate, br',
-			'accept-Language': 'en-US,en;q=0.9',
-			connection: 'Keep-Alive',
-			host: 'throwerror.azurewebsites.net',
-			'max-Forwards': '9',
-			'user-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 11_2_3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/89.0.4389.114 Safari/537.36',
-			'sec-ch-ua': '"Google Chrome";v="89", "Chromium";v="89", ";Not A Brand";v="99"',
-			'sec-ch-ua-mobile': '?0',
-			'upgrade-insecure-requests': '1',
-			'sec-fetch-site': 'none',
-			'sec-fetch-mode': 'navigate',
-			'sec-fetch-user': '?1',
-			'sec-fetch-dest': 'document',
-			'x-WAWS-Unencoded-URL': '/api/functionName?params',
-			'cLIENT-IP': '10.0.32.8:55677',
-			'x-ARR-LOG-ID': '81278547-8710-4897-89bf-b41b65bc9d18',
-			'x-SITE-DEPLOYMENT-ID': 'functionName',
-			'wAS-DEFAULT-HOSTNAME': 'subdomainName.azurewebsites.net',
-			'x-Original-URL': '/api/httpexample?err=noError',
-			'x-Forwarded-For': '173.75.47.113:56690',
-			'x-ARR-SSL': '2048|256|C=US, O=Microsoft Corporation, CN=Microsoft RSA TLS CA 01|CN=*.azurewebsites.net',
-			'x-Forwarded-Proto': 'https',
-			'x-AppService-Proto': 'https',
-			'x-Forwarded-TlsVersion': '1.2',
-			'dISGUISED-HOST': 'functionName.azurewebsites.net'
-		},
+		headers: {},
 		sys: {
 			methodName: 'HttpExample',
 			utcNow: '2021-04-14T20:43:23.125Z',
@@ -82,50 +66,7 @@ Logged from Azure function during typical invocation:
 		}
 	],
 	done: [Function],
-	req: Request {
-		method: 'GET',
-		url: 'https://functionName.azurewebsites.net/api/httpexample?err=noError',
-		originalUrl: 'https://functionName.azurewebsites.net/api/httpexample?err=noError',
-		headers: {
-			accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9',
-			'accept-encoding': 'gzip, deflate, br',
-			'accept-language': 'en-US,en;q=0.9',
-			connection: 'Keep-Alive',
-			host: 'functionName.azurewebsites.net',
-			'max-forwards': '9',
-			'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 11_2_3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/89.0.4389.114 Safari/537.36',
-			'sec-ch-ua': '"Google Chrome";v="89", "Chromium";v="89", ";Not A Brand";v="99"',
-			'sec-ch-ua-mobile': '?0',
-			'upgrade-insecure-requests': '1',
-			'sec-fetch-site': 'none',
-			'sec-fetch-mode': 'navigate',
-			'sec-fetch-user': '?1',
-			'sec-fetch-dest': 'document',
-			'x-waws-unencoded-url': '/api/httpexample?err=noError',
-			'client-ip': '10.0.32.8:55677',
-			'x-arr-log-id': '81278547-8710-4897-89bf-b41b65bc9d18',
-			'x-site-deployment-id': 'functionName',
-			'was-default-hostname': 'functionName.azurewebsites.net',
-			'x-original-url': '/api/httpexample?err=noError',
-			'x-forwarded-for': '173.75.47.113:56690',
-			'x-arr-ssl': '2048|256|C=US, O=Microsoft Corporation, CN=Microsoft RSA TLS CA 01|CN=*.azurewebsites.net',
-			'x-forwarded-proto': 'https','x-appservice-proto': 'https',
-			'x-forwarded-tlsversion': '1.2',
-			'disguised-host': 'functionName.azurewebsites.net'
-		},
-		query: { err: 'noError' },
-		params: {},
-		body: undefined,
-		rawBody: undefined
-	},
-	res: Response {
-		headers: {},
-		cookies: [],
-		send: [Function: end],
-		header: [Function: setHeader],
-		set: [Function: setHeader],
-		get: [Function: getHeader],
-		_done: [Function]
-	}
+	req: Request {},
+	res: Response {}
 }
 ```
