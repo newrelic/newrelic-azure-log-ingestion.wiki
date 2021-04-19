@@ -30,7 +30,7 @@
 | client_City  |  ClientCity |   | yes | no | Text string of GeoIP city |
 | client_StateOrProvince  | ClientStateOrProvince |   | yes | no | Text string of GeoIP state |
 | client_CountryOrRegion  |  ClientCountryOrRegion |   | yes | no | Text string of GeoIP country |
-| cloud_RoleName  |  AppRoleName | appName  | yes |  | Azure execution role |
+| cloud_RoleName  |  AppRoleName | appName  | yes | no | Azure execution role |
 | cloud_RoleInstance  |  AppRoleInstance |   | yes | no | execution role ID |
 | appId  | ResourceGUID  |  entityGuid | yes | no | Function application ID |
 | appName  |   | (see operation_Name and cloud_RoleName) | yes | yes | Function application name (transformed as AppRoleName) |
