@@ -21,17 +21,17 @@
 | (not in raw log) | Details |   | yes  | no | Array of at least one object, possibly two, much of which which seems to be the same data as the entire log. |
 | | Properties | | no | yes | Contains Category, EventId, EventName, FormattedMessage, HostInstanceId, InvocationId, LogLevel, ProcessId, prop__executionDuration, prop__functionName, prop__invocationId, prop__status, prop__{OriginalFormat} |
 | itemType | Type  | *log.type | yes  | no | App insights log type origin: "exception" |
-| customDimensions  |   |    | yes | no |  Analytics describing function, invocation, status, processID, host instance... |
+| customDimensions  |   |  Could be used to populate host, appName, containerId...?  | yes | no |  Analytics describing function, invocation, status, processID, host instance... |
 | operation_Name  | OperationName | name | yes | no | (Based on logs, it's likely the name of the function or function app) |
-| operation_Id  | OperationId |   | yes | no | [ID of the distributed trace](https://docs.microsoft.com/en-us/azure/azure-monitor/app/correlation)  |
-| operation_ParentId  | ParentId  |   | yes | no | ID of the parent span in a distributed trace|
+| operation_Id  | OperationId |  trace.id | yes | no | [ID of the distributed trace](https://docs.microsoft.com/en-us/azure/azure-monitor/app/correlation)  |
+| operation_ParentId  | ParentId  | parent.id | yes | no | ID of the parent span in a distributed trace|
 | client_Type  | ClientType |   | yes | yes | Defaulting to `PC` (of the data center, not the client) |
 | client_IP  |  ClientIP  |   | yes | yes | Defaulting to `0.0.0.0` (of the data center) |
 | client_City  |  ClientCity |   | yes | yes | Text string of GeoIP city (of data center) |
 | client_StateOrProvince  | ClientStateOrProvince |   | yes | no | Text string of GeoIP state (of data center?) |
 | client_CountryOrRegion  |  ClientCountryOrRegion |   | yes | no | Text string of GeoIP country (of data center?) |
 | cloud_RoleName  |  AppRoleName | appName  | yes | no | Azure execution role |
-| cloud_RoleInstance  |  AppRoleInstance |   | yes | no | execution role ID |
+| cloud_RoleInstance  |  AppRoleInstance |   | yes | yes | execution role ID |
 | appId  | ResourceGUID  |  entityGuid | yes | no | Function application ID |
 | appName  |   | (see operation_Name and cloud_RoleName) | yes | yes | Function application name (transformed as AppRoleName) |
 | iKey  | IKey  |   | yes | yes | This maps to the app insights integration key. |
