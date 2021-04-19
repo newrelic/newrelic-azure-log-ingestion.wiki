@@ -25,11 +25,11 @@
 | operation_Name  | OperationName | name | yes | no | (Based on logs, it's likely the name of the function or function app) |
 | operation_Id  | OperationId |   | yes | no | [ID of the distributed trace](https://docs.microsoft.com/en-us/azure/azure-monitor/app/correlation)  |
 | operation_ParentId  | ParentId  |   | yes | no | ID of the parent span in a distributed trace|
-| client_Type  | ClientType |   | yes | yes | (PC) |
-| client_IP  |  ClientIP  |   | yes | yes | (0.0.0.0) |
-| client_City  |  ClientCity |   | yes | no | Text string of GeoIP city |
-| client_StateOrProvince  | ClientStateOrProvince |   | yes | no | Text string of GeoIP state |
-| client_CountryOrRegion  |  ClientCountryOrRegion |   | yes | no | Text string of GeoIP country |
+| client_Type  | ClientType |   | yes | yes | Defaulting to `PC` (of the data center, not the client) |
+| client_IP  |  ClientIP  |   | yes | yes | Defaulting to `0.0.0.0` (of the data center) |
+| client_City  |  ClientCity |   | yes | yes | Text string of GeoIP city (of data center) |
+| client_StateOrProvince  | ClientStateOrProvince |   | yes | no | Text string of GeoIP state (of data center?) |
+| client_CountryOrRegion  |  ClientCountryOrRegion |   | yes | no | Text string of GeoIP country (of data center?) |
 | cloud_RoleName  |  AppRoleName | appName  | yes | no | Azure execution role |
 | cloud_RoleInstance  |  AppRoleInstance |   | yes | no | execution role ID |
 | appId  | ResourceGUID  |  entityGuid | yes | no | Function application ID |
