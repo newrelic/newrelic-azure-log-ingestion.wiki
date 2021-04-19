@@ -19,7 +19,7 @@
 | (not in raw logs) | InnermostMethod | | no | yes | (Same as Method and OuterMethod in tests) |
 | severityLevel | SeverityLevel | (DT doesn't seem to have an equivalent)  | yes  | ? | integer |
 | (not in raw log) | Details |   | yes  | no | Array of at least one object, possibly two, much of which which seems to be the same data as the entire log. |
-| | Properties | | | no | yes | Contains Category, EventId, EventName, FormattedMessage, HostInstanceId, InvocationId, LogLevel, ProcessId, prop__executionDuration, prop__functionName, prop__invocationId, prop__status, prop__{OriginalFormat} |
+| | Properties | | no | yes | Contains Category, EventId, EventName, FormattedMessage, HostInstanceId, InvocationId, LogLevel, ProcessId, prop__executionDuration, prop__functionName, prop__invocationId, prop__status, prop__{OriginalFormat} |
 | itemType | Type  | *log.type | yes  | no | App insights log type origin: "exception" |
 | customDimensions  |   |    | yes | no |  Analytics describing function, invocation, status, processID, host instance... |
 | operation_Name  | OperationName | name | yes | no | (Based on logs, it's likely the name of the function or function app) |
