@@ -1,4 +1,4 @@
-| Azure Log Attribute | Azure AppExceptions Attribute | NR Span Attribute |  Always Available | Discard |  Notes/Definition |
+| Azure Log Attribute | Azure AppAvailabilityResults Attribute | NR Span Attribute |  Always Available | Discard |  Notes/Definition |
 |--|---|---|---|---|--|
 | timestamp |  |  | yes | no |  |
 | id |  |  | yes | no |  |
