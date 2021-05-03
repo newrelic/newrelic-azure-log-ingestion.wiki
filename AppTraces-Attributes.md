@@ -85,7 +85,7 @@ App Insights message structure:
     }
 ]
 ```
-That's a sample of two traces. These are all mostly similar except for process id, size, message, and Properties `props__` properties. A sample of Message properties in different traces from one invocation: 
+That's two traces out of a sample set of 34. These are all mostly similar except for process id, size, message, and Properties `props__` properties. A sample of Message properties in different traces from one invocation: 
 
 ```
 
