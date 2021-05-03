@@ -70,3 +70,52 @@
   ]
 }
 ```
+
+For functions triggered by Event Grid subscriptions, the Event Hub message is still an AppRequest: 
+
+```
+{
+  "records": [
+    {
+      "time": "2021-05-03T19:52:11.2126721Z",
+      "resourceId": "/SUBSCRIPTIONS/{subscriptionId}/RESOURCEGROUPS/{resource group}/PROVIDERS/MICROSOFT.INSIGHTS/COMPONENTS/{function app name}",
+      "ResourceGUID": "{guid of resource1}",
+      "Type": "AppRequests",
+      "AppRoleInstance": "{role instance ID}",
+      "AppRoleName": "{function app name}",
+      "ClientCity": "San Jose",
+      "ClientCountryOrRegion": "United States",
+      "ClientIP": "0.0.0.0",
+      "ClientStateOrProvince": "California",
+      "ClientType": "PC",
+      "IKey": "{uuid}",
+      "_BilledSize": 1124,
+      "OperationName": "EventGridFunction",
+      "OperationId": "operation id hash",
+      "ParentId": "same operation id hash",
+      "SDKVersion": "azurefunctions: 3.0.15571.0",
+      "Properties": {
+        "LogLevel": "Information",
+        "HttpPath": "/runtime/webhooks/eventgrid",
+        "HttpMethod": "POST",
+        "InvocationId": "{guid of invocation}",
+        "ProcessId": "{numerical process id}",
+        "Category": "Host.Results",
+        "TriggerReason": "EventGrid trigger fired at 2021-05-03T19:52:11.6031075+00:00",
+        "FunctionExecutionTimeMs": "62.3312",
+        "FullName": "Functions.{name of function}",
+        "HostInstanceId": "{id of host instance}"
+      },
+      "Id": "{message id}",
+      "Name": "EventGridFunction",
+      "Url": "https://throwerror.azurewebsites.net/runtime/webhooks/eventgrid",
+      "Success": true,
+      "ResultCode": "202",
+      "DurationMs": 492.6365,
+      "PerformanceBucket": "250ms-500ms",
+      "ItemCount": 1
+    }
+  ]
+}
+
+```
