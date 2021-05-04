@@ -49,7 +49,33 @@ Given this custom event:
 	}
 }
 ``` 
-via a client.trackEvent(customEventObject) call, this is the corresponding Event Hub Message payload:
+via a client.trackEvent(customEventObject) call, this is the log payload: 
+```
+{
+	"timestamp [UTC]": "2021-05-04T15:59:38.12Z",
+	"name": "my custom event",
+	"itemType": "customEvent",
+	"customDimensions": {"myCustomProperty1":"This is my custom property","myCustomProperty2":"And here is another.","now":"2021-05-04T15:59:38.1190000Z"},
+	"client_Type": "PC",
+	"client_OS": "Windows_NT 10.0.14393",
+	"client_IP": "0.0.0.0",
+	"client_City": "San Jose",
+	"client_StateOrProvince": "California",
+	"client_CountryOrRegion": "United States",
+	"cloud_RoleName": "Web",
+	"cloud_RoleInstance": "{uuid of server}",
+	"appId": "{uuid of app}",{
+	"appName": "/subscriptions/{server id}/resourcegroups/{name of resource group}/providers/microsoft.insights/components/{function app name}",
+	"iKey": "{iKey}",
+	"sdkVersion": "node:1.8.10",
+	"itemId": "{item id}",
+	"itemCount": 1
+	"_ResourceId": "/subscriptions/{subscription id}/resourcegroups/{name of resource group}/providers/microsoft.insights/components/{function app name}"
+}
+```
+
+
+This is the corresponding Event Hub Message payload:
 ```
 {
   "records": [
@@ -81,30 +107,4 @@ via a client.trackEvent(customEventObject) call, this is the corresponding Event
     }
   ]
 }
-
-```
-...based on this log payload: 
-```
-{
-	"timestamp [UTC]": "2021-05-04T15:59:38.12Z",
-	"name": "my custom event",
-	"itemType": "customEvent",
-	"customDimensions": {"myCustomProperty1":"This is my custom property","myCustomProperty2":"And here is another.","now":"2021-05-04T15:59:38.1190000Z"},
-	"client_Type": "PC",
-	"client_OS": "Darwin 20.4.0",
-	"client_IP": "0.0.0.0",
-	"client_City": "city of server",
-	"client_StateOrProvince": "state of server",
-	"client_CountryOrRegion": "United States",
-	"cloud_RoleName": "Web",
-	"cloud_RoleInstance": "{uuid of server}",
-	"appId": "{uuid of app}",{
-	"appName": "/subscriptions/{server id}/resourcegroups/{name of resource group}/providers/microsoft.insights/components/{function app name}",
-	"iKey": "{iKey}",
-	"sdkVersion": "node:1.8.10",
-	"itemId": "{item id}",
-	"itemCount": 1
-	"_ResourceId": "/subscriptions/{subscription id}/resourcegroups/{name of resource group}/providers/microsoft.insights/components/{function app name}"
-}
-
 ```
