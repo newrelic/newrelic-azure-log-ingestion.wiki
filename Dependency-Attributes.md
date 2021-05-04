@@ -19,5 +19,40 @@
 | iKey  | IKey  |   |  | yes | This maps to the app insights integration key. |
 
 
+Event Hub Message AppDependencies payload:
+```
+{
+  "records": [
+    {
+      "time": "2021-05-04T22:01:10.9400000Z",
+      "resourceId": "/SUBSCRIPTIONS/{subscription id}/RESOURCEGROUPS/{resource group in all caps}/PROVIDERS/MICROSOFT.INSIGHTS/COMPONENTS/{function app name in all caps}",
+      "ResourceGUID": "{resource uuid4}",
+      "Type": "AppDependencies",
+      "AppRoleInstance": "{role instance id}",
+      "AppRoleName": "Web",
+      "ClientCity": "San Jose",
+      "ClientCountryOrRegion": "United States",
+      "ClientIP": "0.0.0.0",
+      "ClientOS": "Windows_NT 10.0.14393",
+      "ClientStateOrProvince": "California",
+      "ClientType": "PC",
+      "IKey": "{iKey value}",
+      "_BilledSize": 786,
+      "OperationId": "{long operation id}",
+      "ParentId": "{long operation id}",
+      "SDKVersion": "node:1.8.10",
+      "Id": "{id value}",
+      "Target": "{target property of client.trackDependency}",
+      "DependencyType": "{dependencyTypeName property of client.trackDependency}",
+      "Name": "{name property of client.trackDependency}",
+      "Success": true,
+      "DurationMs": 231,
+      "PerformanceBucket": "<250ms",
+      "ItemCount": 1
+    }
+  ]
+}
+```
+
 #### Reference
 - [Azure dependency data model](https://docs.microsoft.com/en-us/azure/azure-monitor/app/data-model-dependency-telemetry)
