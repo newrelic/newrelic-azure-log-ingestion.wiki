@@ -18,6 +18,37 @@
 | operation_ParentId | OperationParentId | parentId  | yes  | no | The id of the caller of this span. This value is `null` if this is the root span. |
 | iKey  | IKey  |   |  | yes | This maps to the app insights integration key. |
 
+dependencies payload in logs: 
+```
+{
+	"timestamp": "2021-05-04T22:01:10.94Z",
+	"id": "88e4eef6ee2742afa94540013160b78b",
+	"target": "{target property of client.trackDependency}",
+	"type": "{dependencyTypeName property of client.trackDependency}",
+	"name": "{name property of client.trackDependency}",
+	"success": "True",
+	"duration": "231",
+	"performanceBucket": "<250ms",
+	"itemType": "dependency",
+	"operation_Id": "{long operation id}",
+	"operation_ParentId": "{long operation id}",
+	"client_Type": "PC",
+	"client_OS": "Windows_NT 10.0.14393",
+	"client_IP": "0.0.0.0",
+	"client_City": "San Jose",
+	"client_StateOrProvince": "California",
+	"client_CountryOrRegion": "United States",
+	"cloud_RoleName": "Web",
+	"cloud_RoleInstance": "{role instance id}",
+	"appId": "{app uuid4}",
+	"appName": "/subscriptions/{subscription id}/resourcegroups/{resource group name}/providers/microsoft.insights/components/{function app name}",
+	"iKey": "{ikey uuid4}",
+	"sdkVersion": "node:1.8.10",
+	"itemId": "{item id}",
+	"itemCount": "1",
+	"_ResourceId": "/subscriptions/{subscription id}/resourcegroups/{resource group name}/providers/microsoft.insights/components/{function app name}",
+}
+``` 
 
 Event Hub Message AppDependencies payload:
 ```
