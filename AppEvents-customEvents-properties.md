@@ -31,6 +31,9 @@
 | sdkVersion | SDKVersion |  | yes | no |  |
 | itemId |  |  | no | no |  |
 | itemCount | ItemCount |  | yes | no | Number of telemetry items represented by a single sample item. |
+|  | SourceSystem |  | no | yes |  |
+|  | _SubscriptionId |  | no | yes | Contained in the resourceId |
+|  | TenantId |  | no | yes |  |
 
 
 
