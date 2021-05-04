@@ -5,7 +5,7 @@
 | url | Url |  | yes | no | URI of the page view. |
 | networkDuration | NetworkDurationMs |  | yes | no | Page load network time in milliseconds. |
 | sendDuration | SendDurationMs |  | yes | no | Send request time in milliseconds. |
-| receiveDuration | ReceiveDurationMs |  | yes | no | Page load recieve response duration in milliseconds. |
+| receiveDuration | ReceiveDurationMs |  | yes | no | Page load receive response duration in milliseconds. |
 | processingDuration | ProcessingDurationMs |  | yes | no | Page DOM processing time in milliseconds. |
 | totalDuration | TotalDurationMs |  | yes | no | Page loading total time in milliseconds |
 | performanceBucket |  |  | no | yes | no equivalent from event hub |
