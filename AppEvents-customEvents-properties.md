@@ -1,3 +1,39 @@
+| Azure Log Attribute | Azure AppEvents Attribute | NR Span Attribute |  Always Available | Discard |  Notes/Definition |
+|--|---|---|---|---|--|
+| timestamp | TimeGenerated |  | yes | no | Date and time when customEvent was recorded |
+| name | Name |  | yes | no | Human-readable name of the customEvent. |
+| itemType | Type |  | avail | no | The name of the table (AppEvent) |
+| customDimensions | Properties |  | no | no | Application-defined properties. |
+| customMeasurements | Measurements |  | no | no | Application-defined measurements. |
+| operation_Name | OperationName |  | yes | no | Application-defined name of the overall operation. The OperationName values typically match the Name values for AppRequests. |
+| operation_Id | OperationId | | yes | no |  Application-defined operation ID |
+| operation_ParentId | ParentId |  | yes | no | ID of the parent operation. |
+| operation_SyntheticSource | SyntheticSource |  | no | no | Synthetic source of the operation. |
+| session_Id | SessionId |  | no | yes | Application-defined session ID. |
+| user_Id | UserId |  | no | yes | Anonymous ID of a user accessing the application. |
+| user_AuthenticatedId | UserAuthenticatedId |  | no | yes | Persistent string that uniquely represents each authenticated user in the application. |
+| user_AccountId | UserAccountId  |  | no | yes | Application-defined account associated with the user. |
+| application_Version | UserAccountId |  | no | yes |  |
+| client_Type | ClientType |  | yes | no | Type of the client device. |
+| client_Model | ClientModel |  | yes | no | Model of the client device. |
+| client_OS | ClientOS |  | yes | no | Operating system of the client device. |
+| client_IP | ClientIP |  | yes | no | IP address of the client device. |
+| client_City | ClientCity |  | yes | no | City where the client device is located. |
+| client_StateOrProvince | ClientStateOrProvince |  | yes | no |  |
+| client_CountryOrRegion | ClientCountryOrRegion |  | yes | no |  |
+| client_Browser | ClientBrowser |  | yes | no |  |
+| cloud_RoleName | AppRoleName |  | yes | no |  |
+| cloud_RoleInstance | AppRoleInstance |  | yes | no |  |
+| appId | ResourceGUID |  | yes | no | Azure resource ID |
+| resourceId | ResourceGUID |  | yes | no | Azure resource ID |
+| appName |  |  | no | no |  |
+| iKey | IKey |  | yes | yes |  |
+| sdkVersion | SDKVersion |  | yes | no |  |
+| itemId |  |  | no | no |  |
+| itemCount | ItemCount |  | yes | no | Number of telemetry items represented by a single sample item. |
+
+
+
 EventHub payload, given this custom event:
 ```
 {
