@@ -40,5 +40,128 @@
 | itemCount  |   |   | yes  | yes | Not sure what's being counted here. Not present in App Insights log attribute. |
 
 
+Example AppException payload from Event Hub: 
+```
+{
+  "records": [
+    {
+      "time": "2021-05-05T16:44:56.8020000Z",
+      "resourceId": "/SUBSCRIPTIONS/{subscription ID}/RESOURCEGROUPS/{resource group name}/PROVIDERS/MICROSOFT.INSIGHTS/COMPONENTS/{function app name}",
+      "ResourceGUID": "{resource GUID}",
+      "Type": "AppExceptions",
+      "AppRoleInstance": "{role instance ID}",
+      "AppRoleName": "Web",
+      "ClientCity": "San Jose",
+      "ClientCountryOrRegion": "United States",
+      "ClientIP": "0.0.0.0",
+      "ClientOS": "Windows_NT 10.0.14393",
+      "ClientStateOrProvince": "California",
+      "ClientType": "PC",
+      "IKey": "{iKey}",
+      "_BilledSize": 3379,
+      "OperationId": "{long operation id}",
+      "ParentId": "{long operation id}",
+      "SDKVersion": "node:1.8.10",
+      "Details": [
+        {
+          "severityLevel": "Error",
+          "outerId": "0",
+          "message": "Error: Throwing an uncaught error on purpose.",
+          "type": "Error",
+          "id": "0",
+          "parsedStack": [
+            {
+              "assembly": "at module.exports (C:\\home\\site\\wwwroot\\HttpExample\\index.js:266:43)",
+              "method": "module.exports",
+              "level": 0,
+              "line": 266,
+              "fileName": "C:\\home\\site\\wwwroot\\HttpExample\\index.js"
+            },
+            {
+              "assembly": "at WorkerChannel.invocationRequest (C:\\Program Files (x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\node\\worker-bundle.js:18579:26)",
+              "method": "WorkerChannel.invocationRequest (C:\\Program Files",
+              "level": 1,
+              "line": 18579,
+              "fileName": "x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\node\\worker-bundle.js"
+            },
+            {
+              "assembly": "at ClientDuplexStream.<anonymous> (C:\\Program Files (x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\node\\worker-bundle.js:18359:30)",
+              "method": "ClientDuplexStream.<anonymous> (C:\\Program Files",
+              "level": 2,
+              "line": 18359,
+              "fileName": "x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\node\\worker-bundle.js"
+            },
+            {
+              "assembly": "at ClientDuplexStream.emit (events.js:314:20)",
+              "method": "ClientDuplexStream.emit",
+              "level": 3,
+              "line": 314,
+              "fileName": "events.js"
+            },
+            {
+              "assembly": "at addChunk (_stream_readable.js:297:12)",
+              "method": "addChunk",
+              "level": 4,
+              "line": 297,
+              "fileName": "_stream_readable.js"
+            },
+            {
+              "assembly": "at readableAddChunk (_stream_readable.js:272:9)",
+              "method": "readableAddChunk",
+              "level": 5,
+              "line": 272,
+              "fileName": "_stream_readable.js"
+            },
+            {
+              "assembly": "at ClientDuplexStream.Readable.push (_stream_readable.js:213:10)",
+              "method": "ClientDuplexStream.Readable.push",
+              "level": 6,
+              "line": 213,
+              "fileName": "_stream_readable.js"
+            },
+            {
+              "assembly": "at Object.onReceiveMessage (C:\\Program Files (x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\node\\worker-bundle.js:22913:19)",
+              "method": "Object.onReceiveMessage (C:\\Program Files",
+              "level": 7,
+              "line": 22913,
+              "fileName": "x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\node\\worker-bundle.js"
+            },
+            {
+              "assembly": "at InterceptingListener.module.exports.InterceptingListener.recvMessageWithContext (C:\\Program Files (x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\node\\worker-bundle.js:22223:19)",
+              "method": "InterceptingListener.module.exports.InterceptingListener.recvMessageWithContext (C:\\Program Files",
+              "level": 8,
+              "line": 22223,
+              "fileName": "x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\node\\worker-bundle.js"
+            },
+            {
+              "assembly": "at C:\\Program Files (x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\node\\worker-bundle.js:22323:14",
+              "method": "C:\\Program Files",
+              "level": 9,
+              "line": 22323,
+              "fileName": "x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\node\\worker-bundle.js"
+            }
+          ]
+        }
+      ],
+      "ProblemId": "Error at module.exports",
+      "ExceptionType": "Error",
+      "Assembly": "at module.exports (C:\\home\\site\\wwwroot\\HttpExample\\index.js:266:43)",
+      "Method": "module.exports",
+      "OuterType": "Error",
+      "OuterMessage": "Error: Throwing an uncaught error on purpose.",
+      "OuterAssembly": "at module.exports (C:\\home\\site\\wwwroot\\HttpExample\\index.js:266:43)",
+      "OuterMethod": "module.exports",
+      "InnermostType": "Error",
+      "InnermostMessage": "Error: Throwing an uncaught error on purpose.",
+      "InnermostAssembly": "at module.exports (C:\\home\\site\\wwwroot\\HttpExample\\index.js:266:43)",
+      "InnermostMethod": "module.exports",
+      "SeverityLevel": 3,
+      "ItemCount": 1
+    }
+  ]
+}
+
+```
+
 #### Reference
 - [Azure exception data model](https://docs.microsoft.com/en-us/azure/azure-monitor/app/data-model-exception-telemetry)
