@@ -19,7 +19,7 @@ customMetrics structure in logs:
 	"appName": "/subscriptions/{subscription id}/resourcegroups/{name of resource group}/providers/microsoft.insights/components/{function app name}",
 	"iKey": "{iKey}",
 	"sdkVersion": "node:1.8.10",
-	"itemId": "4e133935-ad33-11eb-a7ab-00155dd07527",
+	"itemId": "{item id}",
 	"itemType": "customMetric",
 	_ResourceId: "/subscriptions/{subscription id}/resourcegroups/{name of resource group}/providers/microsoft.insights/components/{function app name}"
 
