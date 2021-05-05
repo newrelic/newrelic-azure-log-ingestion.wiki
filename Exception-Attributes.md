@@ -160,7 +160,44 @@ Example AppException payload from Event Hub:
     }
   ]
 }
-
+```
+Example log payload: 
+```
+{
+	"timestamp [UTC]": "2021-05-05T19:55:18.155Z",
+	"problemId": "Error at module.exports",
+	"type": "Error",
+	"assembly": "at module.exports (C:\home\site\wwwroot\HttpExample\index.js:266:43)",
+	"method": "module.exports",
+	"outerType": "Error",
+	"outerMessage": "TypeError: Cannot read property 'does' of undefined",
+	"outerAssembly": "at module.exports (C:\home\site\wwwroot\HttpExample\index.js:266:43)",
+	"outerMethod": "module.exports",
+	"innermostType": "Error",
+	"innermostMessage": "TypeError: Cannot read property 'does' of undefined",
+	"innermostAssembly": "at module.exports (C:\home\site\wwwroot\HttpExample\index.js:266:43)",
+	"innermostMethod": "module.exports",
+	"severityLevel": 3,
+	"details": [{"severityLevel":"Error","outerId":"0","message":"TypeError: Cannot read property 'does' of undefined","type":"Error","id":"0","parsedStack":[{"assembly":"at module.exports (C:\\home\\site\\wwwroot\\HttpExample\\index.js:266:43)","method":"module.exports","level":0,"line":266,"fileName":"C:\\home\\site\\wwwroot\\HttpExample\\index.js"},{"assembly":"at WorkerChannel.invocationRequest (C:\\Program Files (x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\\node\\worker-bundle.js:18579:26)","method":"WorkerChannel.invocationRequest (C:\\Program Files","level":1,"line":18579,"fileName":"x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\\node\\worker-bundle.js"},{"assembly":"at ClientDuplexStream.<anonymous> (C:\\Program Files (x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\\node\\worker-bundle.js:18359:30)","method":"ClientDuplexStream.<anonymous> (C:\\Program Files","level":2,"line":18359,"fileName":"x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\\node\\worker-bundle.js"},{"assembly":"at ClientDuplexStream.emit (events.js:314:20)","method":"ClientDuplexStream.emit","level":3,"line":314,"fileName":"events.js"},{"assembly":"at addChunk (_stream_readable.js:297:12)","method":"addChunk","level":4,"line":297,"fileName":"_stream_readable.js"},{"assembly":"at readableAddChunk (_stream_readable.js:272:9)","method":"readableAddChunk","level":5,"line":272,"fileName":"_stream_readable.js"},{"assembly":"at ClientDuplexStream.Readable.push (_stream_readable.js:213:10)","method":"ClientDuplexStream.Readable.push","level":6,"line":213,"fileName":"_stream_readable.js"},{"assembly":"at Object.onReceiveMessage (C:\\Program Files (x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\\node\\worker-bundle.js:22913:19)","method":"Object.onReceiveMessage (C:\\Program Files","level":7,"line":22913,"fileName":"x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\\node\\worker-bundle.js"},{"assembly":"at InterceptingListener.module.exports.InterceptingListener.recvMessageWithContext (C:\\Program Files (x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\\node\\worker-bundle.js:22223:19)","method":"InterceptingListener.module.exports.InterceptingListener.recvMessageWithContext (C:\\Program Files","level":8,"line":22223,"fileName":"x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\\node\\worker-bundle.js"},{"assembly":"at C:\\Program Files (x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\\node\\worker-bundle.js:22323:14","method":"C:\\Program Files","level":9,"line":22323,"fileName":"x86)\\SiteExtensions\\Functions\\3.0.15571\\workers\\node\\worker-bundle.js"}]}],
+	"itemType": "exception",
+	"operation_Id": "{long operation id}",
+	"operation_ParentId": "{long operation id}",
+	"client_Type": "PC",
+	"client_OS": "Windows_NT 10.0.14393",
+	"client_IP": "0.0.0.0",
+	"client_City": "San Jose",
+	"client_StateOrProvince": "California",
+	"client_CountryOrRegion": "United States",
+	"cloud_RoleName": "Web",
+	"cloud_RoleInstance": "{role instance id}",
+	"appId": "{app id}",
+	"appName": "/subscriptions/{subscription id}/resourcegroups/{resource group name}/providers/microsoft.insights/components/{function app name}",
+	"iKey": "d7d28b26-50fa-411d-8ce9-81218ecafba6",
+	"sdkVersion": "node:1.8.10",
+	"itemId": "{item id}",
+	"itemCount": "1",
+	"_ResourceId": "/subscriptions/{subscription id}/resourcegroups/{resource group name}/providers/microsoft.insights/components/{function app name}"
+}
 ```
 
 #### Reference
