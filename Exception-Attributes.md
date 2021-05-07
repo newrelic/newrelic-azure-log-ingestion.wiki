@@ -3,11 +3,11 @@
 | Azure Log Attribute | Azure AppExceptions Attribute | NR Span Attribute |  Always Available | Discard |  Notes/Definition |
 |--|---|---|---|---|--|
 | timestamp | TimeGenerated |  timestamp | yes | no | Need to convert to epoch |
-| problemId |  ProblemId |  id | yes  | no | Problem ID of the exception |
+| problemId |  ProblemId |  id | yes  | no | Exception message |
 | handledAt | HandledAt |  | no | yes  | Where the exception was seen (string) |
 | type | Type |  | yes | no  | Name of the Azure Monitor table (AppException)  |
 | message | Message | error.message | no | yes  | Exception message |
-| assembly |  Assembly |   | yes  | yes | Azure-specific data: "System.Private.CoreLib, Version=4.0.0.0, Culture=neutral, PublicKeyToken={tokenValue}" |
+| assembly |  Assembly |   | yes  | no | Can be a pointer to a file and line number of where the exception is thrown. If an uncaught error, it manifests as Azure-specific data: "System.Private.CoreLib, Version=4.0.0.0, Culture=neutral, PublicKeyToken={tokenValue}" |
 | method | Method |  | yes | yes | Exception method, likely in the form of `Microsoft.Azure.WebJobs.Host.FunctionInvocationException` for unhandled errors |
 | | ExceptionType |  | yes | no  |  Type of exception. "Error" for caught exceptions, and something like  `Microsoft.Azure.WebJobs.Host.FunctionInvocationException` for uncaught. |
 | outerType | OuterType |  | yes | yes | Type of the outer exception. "Error" for caught exceptions, and something like  `Microsoft.Azure.WebJobs.Host.FunctionInvocationException` for uncaught. |
