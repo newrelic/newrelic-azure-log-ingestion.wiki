@@ -24,11 +24,11 @@
 | itemType | ItemType  | *log.type | yes  | no | In practice, "exception" or "Error" if caught. |
 | customDimensions  |   |    | no | ? |  Application-defined properties |
 | customMeasurements |  |  | no  | ? | Application-defined measurements |
-| operation_Name  | OperationName | name | yes | no | (Based on logs, it's likely the name of the function or function app) |
-| operation_Id  | OperationId |  trace.id | yes | no | [ID of the distributed trace](https://docs.microsoft.com/en-us/azure/azure-monitor/app/correlation)  |
+| operation_Name  | OperationName | name | yes | no | Application-defined name of the overall operation. The OperationName values typically match the Name values for AppRequests. |
+| operation_Id  | OperationId |  trace.id | yes | no | Application-defined operation ID. Effectively, [ID of the distributed trace](https://docs.microsoft.com/en-us/azure/azure-monitor/app/correlation)  |
 | operation_ParentId  | ParentId  | parent.id | yes | no | ID of the parent span in a distributed trace |
-| client_Type  | ClientType |   | yes | yes | Defaulting to `PC` (of the data center, not the client) |
-| client_IP  |  ClientIP  |   | yes | yes | Defaulting to `0.0.0.0` (of the data center) |
+| client_Type  | ClientType |   | yes | yes | Machine type of the server where the function was invoked. |
+| client_IP  |  ClientIP  |   | yes | yes | IP of the machine where the function was invoked. Typically, 0.0.0.0 |
 | client_City  |  ClientCity |   | yes | yes | Text string of GeoIP city (of data center) |
 | client_StateOrProvince  | ClientStateOrProvince |   | yes | no | Text string of GeoIP state (of data center?) |
 | client_CountryOrRegion  |  ClientCountryOrRegion |   | yes | no | Text string of GeoIP country (of data center?) |
