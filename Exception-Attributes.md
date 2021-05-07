@@ -3,28 +3,30 @@
 | Azure Log Attribute | Azure AppExceptions Attribute | NR Span Attribute |  Always Available | Discard |  Notes/Definition |
 |--|---|---|---|---|--|
 | timestamp | TimeGenerated |  timestamp | yes | no | Need to convert to epoch |
-| problemId |  ProblemId |  id | yes  | no | Identifier of a dependency call instance. Used for correlation with the request telemetry item corresponding to this dependency call. |
-| handledAt | (not present in example processed log) |  | no | yes  | Unsure whether this is a timestamp or a line number, but each of those are covered in other props. |
-| type | ExceptionType | error.class (?) | yes | no  |  Exception type name. (Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException) |
-| message |  | error.message | no | yes  | (transformed to OuterMessage--a short string, rather than a stack trace) |
+| problemId |  ProblemId |  id | yes  | no | Problem ID of the exception |
+| handledAt | HandledAt |  | no | yes  | Where the exception was seen (string) |
+| type | Type |  | yes | no  | Name of the Azure Monitor table (AppException)  |
+| message | Message | error.message | no | yes  | Exception message |
 | assembly |  Assembly |   | yes  | yes | Azure-specific data: "System.Private.CoreLib, Version=4.0.0.0, Culture=neutral, PublicKeyToken={tokenValue}" |
-| method | Method |  | yes | yes | Likely in the form of `Microsoft.Azure.WebJobs.Host.FunctionInvocationException` |
-| outerType | OuterType |  | yes | yes | `Microsoft.Azure.WebJobs.Host.FunctionInvocationException` |
-| outerMessage | OuterMessage | error.class(?) | yes |  no | Short string description of error, not as useful as stack trace. |
-| outerAssembly | OuterAssembly |   | yes  | yes(?) | Likely the same as Assembly |
-| outerMethod | OuterMethod |   |  yes | yes(?) | example: `System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw` |
-| innermostType | InnermostType |  | yes |  yes |  Looks to be the same as type ("Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException") |
+| method | Method |  | yes | yes | Exception method, likely in the form of `Microsoft.Azure.WebJobs.Host.FunctionInvocationException` for unhandled errors |
+| | ExceptionType |  | yes | no  |  Type of exception. "Error" for caught exceptions, and something like  `Microsoft.Azure.WebJobs.Host.FunctionInvocationException` for uncaught. |
+| outerType | OuterType |  | yes | yes | Type of the outer exception. "Error" for caught exceptions, and something like  `Microsoft.Azure.WebJobs.Host.FunctionInvocationException` for uncaught. |
+| outerMessage | OuterMessage | error.class(?) | yes |  no | Message of the outer exception. Short string description of error, not as useful as stack trace. |
+| outerAssembly | OuterAssembly |   | yes  | yes(?) | Assembly of the outer exception. Likely the same as Assembly |
+| outerMethod | OuterMethod |   |  yes | yes(?) | Method of the outer exception. (`System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw`) |
+| innermostType | InnermostType |  | yes |  yes |  Type of the innermost exception. Looks to be the same as type ("Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException") |
 | innermostMessage  |  InnermostMessage |  error.message | yes | no |  Stack trace, should be kept. |
-| (not in raw logs) | InnermostAssembly | | no | yes | (Same as Assembly and OuterAssembly in tests) |
-| (not in raw logs) | InnermostMethod | | no | yes | (Same as Method and OuterMethod in tests) |
+| innermostAssembly | InnermostAssembly | | no | yes | (Same as Assembly and OuterAssembly in tests) |
+| innermostMethod | InnermostMethod | | no | yes | (Same as Method and OuterMethod in tests) |
 | severityLevel | SeverityLevel | (DT doesn't seem to have an equivalent)  | yes  | ? | integer |
-| (not in raw log) | Details |   | yes  | no | Array of at least one object, possibly two, much of which which seems to be the same data as the entire log. |
-| | Properties | | no | yes | Contains Category, EventId, EventName, FormattedMessage, HostInstanceId, InvocationId, LogLevel, ProcessId, prop__executionDuration, prop__functionName, prop__invocationId, prop__status, prop__{OriginalFormat} |
-| itemType | Type  | *log.type | yes  | no | App insights log type origin: "exception" |
-| customDimensions  |   |  Could be used to populate host, appName, containerId...?  | yes | no |  Analytics describing function, invocation, status, processID, host instance... |
+| details | Details |   | yes  | no | Array of at least one object, including a parsed stack trace. |
+| properties | Properties | | no | yes | Application-defined  properties. Part of the AppExceptions definition...though not always present in payloads. |
+| itemType | ItemType  | *log.type | yes  | no | In practice, "exception" or "Error" if caught. |
+| customDimensions  |   |    | no | ? |  Application-defined properties |
+| customMeasurements |  |  | no  | ? | Application-defined measurements |
 | operation_Name  | OperationName | name | yes | no | (Based on logs, it's likely the name of the function or function app) |
 | operation_Id  | OperationId |  trace.id | yes | no | [ID of the distributed trace](https://docs.microsoft.com/en-us/azure/azure-monitor/app/correlation)  |
-| operation_ParentId  | ParentId  | parent.id | yes | no | ID of the parent span in a distributed trace|
+| operation_ParentId  | ParentId  | parent.id | yes | no | ID of the parent span in a distributed trace |
 | client_Type  | ClientType |   | yes | yes | Defaulting to `PC` (of the data center, not the client) |
 | client_IP  |  ClientIP  |   | yes | yes | Defaulting to `0.0.0.0` (of the data center) |
 | client_City  |  ClientCity |   | yes | yes | Text string of GeoIP city (of data center) |
