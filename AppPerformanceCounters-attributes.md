@@ -33,6 +33,30 @@
 | itemId |  |  | no | yes |  |
 | itemType |  |  | yes | yes |  |
 
+Currently, ASP.NET web applications report these Performance Counters: 
+
+* % Process\Processor Time
+* % Process\Processor Time Normalized
+* Memory\Available Bytes
+* ASP.NET Requests/Sec
+* .NET CLR Exceptions Thrown / sec
+* ASP.NET ApplicationsRequest Execution Time
+* Process\Private Bytes
+* Process\IO Data Bytes/sec
+* ASP.NET Applications\Requests In Application Queue
+* Processor(_Total)\% Processor Time
+
+...while ASP.NET Core web applications collect these: 
+
+* % Process\Processor Time
+* % Process\Processor Time Normalized
+* Memory\Available Bytes
+* Process\Private Bytes
+* Process\IO Data Bytes/sec
+* Processor(_Total)\% Processor Time
+
+Custom counters can be created by editing the performance collector directive in Application Insights.
+
 Typical set of PerformanceCounters: 
 ```
 {
