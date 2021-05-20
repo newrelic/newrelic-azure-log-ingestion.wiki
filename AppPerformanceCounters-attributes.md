@@ -33,27 +33,24 @@
 | itemId |  |  | no | yes |  |
 | itemType |  |  | yes | yes |  |
 
-Currently, ASP.NET web applications report these Performance Counters: 
+Currently, ASP.NET and ASP.NET Core web applications report these Performance Counters: 
 
-* % Process\Processor Time
-* % Process\Processor Time Normalized
-* Memory\Available Bytes
-* ASP.NET Requests/Sec
-* .NET CLR Exceptions Thrown / sec
-* ASP.NET ApplicationsRequest Execution Time
-* Process\Private Bytes
-* Process\IO Data Bytes/sec
-* ASP.NET Applications\Requests In Application Queue
-* Processor(_Total)\% Processor Time
+The current default counters that are configured to be collected for ASP.NET web applications are:
 
-...while ASP.NET Core web applications collect these: 
+| Azure Performance Counter | Available for ASP.NET web | Available for ASP.NET core | NR metric type |
+|--|---|---|---|
+| % Process\Processor Time | * | * |  gauge | 
+| % Process\Processor Time Normalized | * | * |  gauge | 
+| Memory\Available Bytes | * | * |  gauge | 
+| ASP.NET Requests/Sec | * |  |  count | 
+| .NET CLR Exceptions Thrown / sec | * |  |  count | 
+| ASP.NET ApplicationsRequest Execution Time | * |  |  count | 
+| Process\Private Bytes | * | * |  gauge | 
+| Process\IO Data Bytes/sec | * | * |  count | 
+| ASP.NET Applications\Requests In Application Queue | * |  |  count | 
+| Processor(_Total)\% Processor Time | * | * |  gauge | 
 
-* % Process\Processor Time
-* % Process\Processor Time Normalized
-* Memory\Available Bytes
-* Process\Private Bytes
-* Process\IO Data Bytes/sec
-* Processor(_Total)\% Processor Time
+Currently unknown how this differs with *nix-based functions.
 
 Custom counters can be created by editing the performance collector directive in Application Insights.
 
