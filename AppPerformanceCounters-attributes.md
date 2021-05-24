@@ -50,7 +50,9 @@ The current default counters that are configured to be collected for ASP.NET web
 | ASP.NET Applications\Requests In Application Queue | * |  |  count | 
 | Processor(_Total)\% Processor Time | * | * |  gauge | 
 
-Currently unknown how this differs with *nix-based functions.
+On Ubuntu-hosted functions, the performance counter names change:
+
+
 
 Custom counters can be created by editing the performance collector directive in Application Insights.
 
@@ -188,3 +190,48 @@ Typical set of PerformanceCounters:
   }
 ]
 ```
+
+Performance counters can also appear in stringified form as the (very long) message attribute of an AppTrace:
+
+```
+{
+    "records": [
+      {
+        "time": "2021-05-24T20:19:47.4891084Z",
+        "resourceId": "/SUBSCRIPTIONS/{subscriptionId}/RESOURCEGROUPS/{functionAppName}/PROVIDERS/MICROSOFT.INSIGHTS/COMPONENTS/{resourceGroupName}",
+        "ResourceGUID": "{resourceGuid}",
+        "Type": "AppTraces",
+        "AppRoleInstance": "{appRoleInstance Id}",
+        "AppRoleName": "{appRoleName}",
+        "ClientIP": "0.0.0.0",
+        "ClientType": "PC",
+        "IKey": "{iKey}",
+        "_BilledSize": 5377,
+        "OperationName": "{functionName}",
+        "OperationId": "{operationId}",
+        "ParentId": "{trace parent Id}",
+        "SDKVersion": "azurefunctions: 3.0.15733.0",
+        "Properties": {
+          "InvocationId": "{invocation Id}",
+          "Category": "Function.{functionName}.User",
+          "LogLevel": "Information",
+          "HostInstanceId": "{hostInstanceId}",
+          "ProcessId": "4608"
+        },
+        "Message": "Eventhub trigger function called for message eventHubMessages {\"records\": [...]}",
+        "SeverityLevel": 1,
+        "ItemCount": 1
+      },
+    ...
+  ]
+}
+```
+Those stringified AppPerformanceCounters can be these and likely others: 
+| MetricName (Ubuntu) | Category |
+|------|-----|
+| % Processor Time | Process |
+| % Processor Time Normalized | Process |
+| Private Bytes | Process |
+| Available Bytes | Memory |
+| IO Data Bytes/sec | Process |
+
