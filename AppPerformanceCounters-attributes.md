@@ -42,12 +42,12 @@ The current default counters that are configured to be collected for ASP.NET web
 | % Process\Processor Time | * | * |  gauge | 
 | % Process\Processor Time Normalized | * | * |  gauge | 
 | Memory\Available Bytes | * | * |  gauge | 
-| ASP.NET Requests/Sec | * |  |  count | 
-| .NET CLR Exceptions Thrown / sec | * |  |  count | 
-| ASP.NET ApplicationsRequest Execution Time | * |  |  count | 
+| ASP.NET Requests/Sec | * |  |  gauge | 
+| .NET CLR Exceptions Thrown / sec | * |  |  gauge | 
+| ASP.NET ApplicationsRequest Execution Time | * |  |  gauge | 
 | Process\Private Bytes | * | * |  gauge | 
-| Process\IO Data Bytes/sec | * | * |  count | 
-| ASP.NET Applications\Requests In Application Queue | * |  |  count | 
+| Process\IO Data Bytes/sec | * | * |  gauge | 
+| ASP.NET Applications\Requests In Application Queue | * |  |  gauge | 
 | Processor(_Total)\% Processor Time | * | * |  gauge | 
 
 On Ubuntu-hosted functions, the performance counter names change:
